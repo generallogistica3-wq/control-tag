@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f1;
+      margin: 0;
+      padding: 15px;
+    }
+
+    .contenedor {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px #00000020;
+    }
+
+    .encabezado {
+      background: #174D40;
+      color: white;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .contenido {
+      padding: 20px;
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #174D40;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 12px;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+    }
+
+    video, img {
+      width: 100%;
+      border-radius: 10px;
+      margin-top: 15px;
+      background: #111;
+    }
+
+    .mensaje {
+      padding: 12px;
+      background: #e8f3ed;
+      color: #174D40;
+      border-radius: 8px;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+  <div class="encabezado">
+    <h2>I.I.I. SERVICIOS</h2>
+    <p>Control de dispositivos de cruce</p>
+  </div>
+
+  <div class="contenido">
+
+    <h3>Prueba de evidencia fotográfica</h3>
+
+    <p>
+      La fotografía deberá capturarse directamente
+      desde la cámara del dispositivo.
+    </p>
+
+    <button id="abrir" onclick="abrirCamara()">
+      📷 ABRIR CÁMARA
+    </button>
+
+    <video id="video"
+           autoplay
+           playsinline
+           muted
+           hidden>
+    </video>
+
+    <canvas id="canvas" hidden></canvas>
+
+    <img id="foto" alt="Evidencia capturada" hidden>
+
+    <button id="capturar"
+            onclick="tomarFoto()"
+            hidden>
+      TOMAR FOTOGRAFÍA
+    </button>
+
+    <button id="repetir"
+            onclick="abrirCamara()"
+            hidden>
+      VOLVER A TOMAR FOTOGRAFÍA
+    </button>
+
+    <div id="mensaje" class="mensaje">
+      Cámara pendiente de activar.
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+  let stream = null;
+
+  const video = document.getElementById("video");
+  const canvas = document.getElementById("canvas");
+  const foto = document.getElementById("foto");
+  const mensaje = document.getElementById("mensaje");
+  const abrir = document.getElementById("abrir");
+  const capturar = document.getElementById("capturar");
+  const repetir = document.getElementById("repetir");
+
+  function cerrarCamara() {
+
+    if (stream) {
+      stream.getTracks().forEach(track => track.stop());
+      stream = null;
+    }
+
+    video.srcObject = null;
+
+  }
+
+  async function abrirCamara() {
+
+    cerrarCamara();
+
+    abrir.disabled = true;
+    repetir.disabled = true;
+    capturar.hidden = true;
+
+    mensaje.textContent = "Solicitando acceso a la cámara...";
+
+    try {
+
+      if (!navigator.mediaDevices ||
+          !navigator.mediaDevices.getUserMedia) {
+
+        throw new Error(
+          "El navegador no permite acceso directo a la cámara."
+        );
+
+      }
+
+      stream = await navigator.mediaDevices.getUserMedia({
+
+        audio: false,
+
+        video: {
+          facingMode: { ideal: "environment" },
+          width: { ideal: 1920 },
+          height: { ideal: 1080 }
+        }
+
+      });
+
+      video.srcObject = stream;
+      video.hidden = false;
+
+      await video.play();
+
+      foto.hidden = true;
+      abrir.hidden = true;
+      repetir.hidden = true;
+      capturar.hidden = false;
+
+      mensaje.textContent =
+        "Cámara activa. Enfoca el número del dispositivo.";
+
+    } catch (error) {
+
+      cerrarCamara();
+
+      video.hidden = true;
+      abrir.hidden = false;
+
+      mensaje.textContent =
+        "Error de cámara: " +
+        error.name + " - " + error.message;
+
+    } finally {
+
+      abrir.disabled = false;
+      repetir.disabled = false;
+
+    }
+
+  }
+
+  function tomarFoto() {
+
+    if (!stream || !video.videoWidth) {
+
+      mensaje.textContent =
+        "La cámara todavía no está lista.";
+
+      return;
+
+    }
+
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    const contexto = canvas.getContext("2d");
+
+    contexto.drawImage(
+      video,
+      0,
+      0,
+      canvas.width,
+      canvas.height
+    );
+
+    foto.src = canvas.toDataURL("image/jpeg", 0.90);
+
+    foto.hidden = false;
+    video.hidden = true;
+    capturar.hidden = true;
+    repetir.hidden = false;
+
+    cerrarCamara();
+
+    mensaje.textContent =
+      "Fotografía capturada directamente desde la cámara.";
+
+  }
+
+  window.addEventListener("pagehide", cerrarCamara);
+
+</script>
+
+</body>
+</html>
