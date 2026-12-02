@@ -2,261 +2,896 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CONTROL TAG | I.I.I. SERVICIOS</title>
 
-  <style>
+<style>
 
-    * {
-      box-sizing: border-box;
-    }
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #eef2f1;
-      margin: 0;
-      padding: 15px;
-    }
+body {
+  margin: 0;
+  padding: 12px;
+  background: #eef2f1;
+  font-family: Arial, sans-serif;
+  color: #26352f;
+}
 
-    .contenedor {
-      max-width: 500px;
-      margin: auto;
-      background: white;
-      border-radius: 15px;
-      overflow: hidden;
-      box-shadow: 0 4px 15px #00000020;
-    }
+.contenedor {
+  max-width: 520px;
+  margin: auto;
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px #00000015;
+}
 
-    .encabezado {
-      background: #174D40;
-      color: white;
-      padding: 22px;
-      text-align: center;
-    }
+.encabezado {
+  background: #174D40;
+  color: white;
+  padding: 24px 15px;
+  text-align: center;
+}
 
-    .contenido {
-      padding: 20px;
-    }
+.encabezado h2 {
+  margin: 0 0 10px;
+}
 
-    button {
-      width: 100%;
-      padding: 16px;
-      border: none;
-      border-radius: 8px;
-      background: #174D40;
-      color: white;
-      font-size: 16px;
-      font-weight: bold;
-      margin-top: 12px;
-      cursor: pointer;
-    }
+.encabezado p {
+  margin: 0;
+  font-size: 14px;
+}
 
-    button:disabled {
-      opacity: 0.5;
-    }
+.contenido {
+  padding: 20px;
+}
 
-    video, img {
-      width: 100%;
-      border-radius: 10px;
-      margin-top: 15px;
-      background: #111;
-    }
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 20px 0 8px;
+  color: #174D40;
+}
 
-    .mensaje {
-      padding: 12px;
-      background: #e8f3ed;
-      color: #174D40;
-      border-radius: 8px;
-      margin-top: 15px;
-      font-size: 14px;
-    }
+input, select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #bac8c1;
+  border-radius: 8px;
+  background: white;
+  font-size: 16px;
+}
 
-    [hidden] {
-      display: none !important;
-    }
+input:read-only {
+  background: #edf2ef;
+}
 
-  </style>
+.mayusculas {
+  text-transform: uppercase;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 12px;
+  background: #174D40;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.secundario {
+  background: #64756d;
+}
+
+.enviar {
+  background: #174D40;
+  margin-top: 25px;
+  min-height: 54px;
+}
+
+video, img {
+  width: 100%;
+  max-height: 430px;
+  object-fit: contain;
+  border-radius: 10px;
+  margin-top: 12px;
+  background: #111;
+}
+
+.ayuda {
+  font-size: 12px;
+  color: #64756d;
+  line-height: 1.5;
+}
+
+.mensaje {
+  margin-top: 15px;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.info {
+  background: #e8f0ed;
+  color: #174D40;
+}
+
+.exito {
+  background: #dcf5e5;
+  color: #166534;
+}
+
+.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.pie {
+  padding: 15px;
+  text-align: center;
+  color: #77857f;
+  font-size: 11px;
+  border-top: 1px solid #e5e7eb;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+iframe {
+  display: none;
+}
+
+</style>
 </head>
 
 <body>
 
 <div class="contenedor">
 
-  <div class="encabezado">
+  <header class="encabezado">
     <h2>I.I.I. SERVICIOS</h2>
-    <p>Control de dispositivos de cruce</p>
-  </div>
+    <p>CONTROL DE DISPOSITIVOS DE CRUCE</p>
+  </header>
 
   <div class="contenido">
 
-    <h3>Prueba de evidencia fotográfica</h3>
+    <!-- ACCESO AL SISTEMA -->
 
-    <p>
-      La fotografía deberá capturarse directamente
-      desde la cámara del dispositivo.
-    </p>
+    <section id="acceso">
 
-    <button id="abrir" onclick="abrirCamara()">
-      📷 ABRIR CÁMARA
-    </button>
+      <h3>Acceso al formulario</h3>
 
-    <video id="video"
-           autoplay
-           playsinline
-           muted
-           hidden>
-    </video>
+      <p class="ayuda">
+        Ingresa la clave proporcionada por
+        tu coordinador.
+      </p>
 
-    <canvas id="canvas" hidden></canvas>
+      <label for="clave">CLAVE DE ACCESO</label>
 
-    <img id="foto" alt="Evidencia capturada" hidden>
+      <input
+        type="password"
+        id="clave"
+        autocomplete="off"
+        placeholder="Ingresa tu clave">
 
-    <button id="capturar"
-            onclick="tomarFoto()"
-            hidden>
-      TOMAR FOTOGRAFÍA
-    </button>
+      <button id="entrar" type="button">
+        INGRESAR
+      </button>
 
-    <button id="repetir"
-            onclick="abrirCamara()"
-            hidden>
-      VOLVER A TOMAR FOTOGRAFÍA
-    </button>
+    </section>
 
-    <div id="mensaje" class="mensaje">
-      Cámara pendiente de activar.
+    <!-- FORMULARIO PRINCIPAL -->
+
+    <form id="formulario" hidden>
+
+      <label for="fecha">1. MARCA TEMPORAL</label>
+
+      <input id="fecha" readonly>
+
+      <p class="ayuda">
+        La fecha definitiva se genera en el servidor.
+      </p>
+
+      <label for="economico">2. ECONÓMICO *</label>
+
+      <input
+        id="economico"
+        inputmode="numeric"
+        pattern="[0-9]{1,20}"
+        maxlength="20"
+        placeholder="Número económico"
+        autocomplete="off"
+        required>
+
+      <label for="ruta">3. RUTA *</label>
+
+      <select id="ruta" required>
+        <option value="">Seleccionar ruta</option>
+      </select>
+
+      <label for="operador">
+        4. NOMBRE DEL OPERADOR *
+      </label>
+
+      <input
+        id="operador"
+        class="mayusculas"
+        maxlength="150"
+        placeholder="APELLIDOS NOMBRE"
+        autocomplete="off"
+        required>
+
+      <label for="dispositivo">
+        5. ID DEL DISPOSITIVO *
+      </label>
+
+      <input
+        id="dispositivo"
+        class="mayusculas"
+        maxlength="100"
+        placeholder="Identificador del dispositivo"
+        autocomplete="off"
+        required>
+
+      <label>
+        6. FOTOGRAFÍA DEL DISPOSITIVO *
+      </label>
+
+      <p class="ayuda">
+        El número de identificación del dispositivo
+        debe apreciarse claramente en la fotografía.
+      </p>
+
+      <button id="abrir" type="button">
+        📷 ABRIR CÁMARA
+      </button>
+
+      <video
+        id="video"
+        autoplay
+        playsinline
+        muted
+        hidden>
+      </video>
+
+      <canvas id="canvas" hidden></canvas>
+
+      <img
+        id="foto"
+        alt="Evidencia fotográfica"
+        hidden>
+
+      <button id="capturar" type="button" hidden>
+        TOMAR FOTOGRAFÍA
+      </button>
+
+      <button
+        id="repetir"
+        class="secundario"
+        type="button"
+        hidden>
+        VOLVER A TOMAR FOTOGRAFÍA
+      </button>
+
+      <p id="estadoFoto" class="ayuda">
+        Evidencia pendiente de capturar.
+      </p>
+
+      <label for="gestor">
+        7. GESTOR RESPONSABLE *
+      </label>
+
+      <select id="gestor" required>
+        <option value="">Seleccionar gestor</option>
+      </select>
+
+      <button
+        id="enviar"
+        class="enviar"
+        type="submit">
+        ENVIAR REGISTRO
+      </button>
+
+      <button
+        id="salir"
+        class="secundario"
+        type="button">
+        CERRAR SESIÓN
+      </button>
+
+    </form>
+
+    <div id="mensaje" class="mensaje info" hidden>
     </div>
 
   </div>
+
+  <footer class="pie">
+    I.I.I. SERVICIOS | CONTROL OPERATIVO V1.0
+  </footer>
+
 </div>
+
+<!-- CANAL DE COMUNICACION -->
+
+<div id="canal"></div>
 
 <script>
 
-  let stream = null;
+const URL_SERVIDOR =
+  "https://script.google.com/macros/s/AKfycbwKeWwlWXrD_aEMJ_c5hbMONDgnKeWRtBDgzrX9T1volByzPjWyQMfr0pyRAkkwvM6KOQ/exec";
 
-  const video = document.getElementById("video");
-  const canvas = document.getElementById("canvas");
-  const foto = document.getElementById("foto");
-  const mensaje = document.getElementById("mensaje");
-  const abrir = document.getElementById("abrir");
-  const capturar = document.getElementById("capturar");
-  const repetir = document.getElementById("repetir");
+const $ = id => document.getElementById(id);
 
-  function cerrarCamara() {
+let claveSesion = "";
+let fotografia = "";
+let stream = null;
+let solicitudActiva = null;
 
-    if (stream) {
-      stream.getTracks().forEach(track => track.stop());
-      stream = null;
+function mostrarMensaje(texto, tipo = "info") {
+
+  $("mensaje").hidden = false;
+  $("mensaje").className = "mensaje " + tipo;
+  $("mensaje").textContent = texto;
+
+}
+
+function actualizarFecha() {
+
+  $("fecha").value = new Intl.DateTimeFormat(
+    "es-MX",
+    {
+      timeZone: "America/Mexico_City",
+      dateStyle: "short",
+      timeStyle: "medium"
+    }
+  ).format(new Date());
+
+}
+
+actualizarFecha();
+
+setInterval(actualizarFecha, 1000);
+
+
+/*************************************************
+ * COMUNICACION CON GOOGLE APPS SCRIPT
+ *************************************************/
+
+function solicitarServidor(datos) {
+
+  return new Promise((resolve, reject) => {
+
+    if (solicitudActiva) {
+      reject(new Error("Existe una solicitud en proceso."));
+      return;
     }
 
-    video.srcObject = null;
+    const nonce = crypto.randomUUID();
 
-  }
+    const iframe = document.createElement("iframe");
 
-  async function abrirCamara() {
+    iframe.name = "respuesta_" + nonce;
+    iframe.title = "Respuesta del servidor";
 
-    cerrarCamara();
+    $("canal").appendChild(iframe);
 
-    abrir.disabled = true;
-    repetir.disabled = true;
-    capturar.hidden = true;
+    const form = document.createElement("form");
 
-    mensaje.textContent = "Solicitando acceso a la cámara...";
+    form.method = "POST";
+    form.action = URL_SERVIDOR;
+    form.target = iframe.name;
+    form.hidden = true;
+
+    const campo = document.createElement("input");
+
+    campo.type = "hidden";
+    campo.name = "payload";
+
+    campo.value = JSON.stringify({
+      ...datos,
+      clave: claveSesion,
+      nonce: nonce
+    });
+
+    form.appendChild(campo);
+    document.body.appendChild(form);
+
+    const temporizador = setTimeout(() => {
+
+      limpiarSolicitud();
+
+      reject(new Error(
+        "No se recibió confirmación del servidor. " +
+        "Si estabas enviando un registro, verifica " +
+        "Google Sheets antes de volver a enviarlo."
+      ));
+
+    }, 90000);
+
+    solicitudActiva = {
+      nonce,
+      iframe,
+      temporizador,
+      resolve,
+      reject
+    };
 
     try {
 
-      if (!navigator.mediaDevices ||
-          !navigator.mediaDevices.getUserMedia) {
-
-        throw new Error(
-          "El navegador no permite acceso directo a la cámara."
-        );
-
-      }
-
-      stream = await navigator.mediaDevices.getUserMedia({
-
-        audio: false,
-
-        video: {
-          facingMode: { ideal: "environment" },
-          width: { ideal: 1920 },
-          height: { ideal: 1080 }
-        }
-
-      });
-
-      video.srcObject = stream;
-      video.hidden = false;
-
-      await video.play();
-
-      foto.hidden = true;
-      abrir.hidden = true;
-      repetir.hidden = true;
-      capturar.hidden = false;
-
-      mensaje.textContent =
-        "Cámara activa. Enfoca el número del dispositivo.";
+      form.submit();
 
     } catch (error) {
 
-      cerrarCamara();
-
-      video.hidden = true;
-      abrir.hidden = false;
-
-      mensaje.textContent =
-        "Error de cámara: " +
-        error.name + " - " + error.message;
+      limpiarSolicitud();
+      reject(error);
 
     } finally {
 
-      abrir.disabled = false;
-      repetir.disabled = false;
+      form.remove();
 
     }
+
+  });
+
+}
+
+function limpiarSolicitud() {
+
+  if (!solicitudActiva) return;
+
+  clearTimeout(solicitudActiva.temporizador);
+
+  solicitudActiva.iframe.remove();
+
+  solicitudActiva = null;
+
+}
+
+window.addEventListener("message", event => {
+
+  let origen;
+
+  try {
+    origen = new URL(event.origin);
+  } catch {
+    return;
+  }
+
+  const autorizado =
+    origen.protocol === "https:" &&
+    (
+      origen.hostname === "script.google.com" ||
+      origen.hostname === "script.googleusercontent.com" ||
+      origen.hostname.endsWith(".googleusercontent.com")
+    );
+
+  if (!autorizado || !solicitudActiva) return;
+
+  const datos = event.data;
+
+  if (!datos || typeof datos !== "object") return;
+
+  if (datos.nonce !== solicitudActiva.nonce) return;
+
+  const { resolve, reject } = solicitudActiva;
+
+  limpiarSolicitud();
+
+  if (datos.ok === true) {
+    resolve(datos);
+  } else {
+    reject(new Error(
+      datos.mensaje || "El servidor rechazó la solicitud."
+    ));
+  }
+
+});
+
+
+/*************************************************
+ * ACCESO Y CATALOGOS
+ *************************************************/
+
+function cargarLista(id, elementos, titulo) {
+
+  const select = $(id);
+
+  select.replaceChildren();
+
+  select.add(new Option(titulo, ""));
+
+  elementos.forEach(valor => {
+
+    select.add(new Option(valor, valor));
+
+  });
+
+}
+
+$("entrar").addEventListener("click", async () => {
+
+  claveSesion = $("clave").value.trim();
+
+  if (!claveSesion) {
+
+    mostrarMensaje(
+      "Ingresa la clave de acceso.",
+      "error"
+    );
+
+    return;
 
   }
 
-  function tomarFoto() {
+  $("entrar").disabled = true;
 
-    if (!stream || !video.videoWidth) {
+  mostrarMensaje("Validando acceso...");
 
-      mensaje.textContent =
-        "La cámara todavía no está lista.";
+  try {
 
-      return;
+    const datos = await solicitarServidor({
+      accion: "catalogos"
+    });
+
+    cargarLista(
+      "ruta",
+      datos.rutas,
+      "Seleccionar ruta"
+    );
+
+    cargarLista(
+      "gestor",
+      datos.gestores,
+      "Seleccionar gestor"
+    );
+
+    $("clave").value = "";
+
+    $("acceso").hidden = true;
+    $("formulario").hidden = false;
+
+    mostrarMensaje(
+      "Acceso autorizado. Puedes realizar tu registro.",
+      "exito"
+    );
+
+  } catch (error) {
+
+    claveSesion = "";
+
+    mostrarMensaje(error.message, "error");
+
+  } finally {
+
+    $("entrar").disabled = false;
+
+  }
+
+});
+
+
+/*************************************************
+ * CAMARA DIRECTA SIN GALERIA
+ *************************************************/
+
+function cerrarCamara() {
+
+  if (stream) {
+
+    stream.getTracks().forEach(track => track.stop());
+
+    stream = null;
+
+  }
+
+  $("video").srcObject = null;
+
+}
+
+async function abrirCamara() {
+
+  cerrarCamara();
+
+  $("abrir").disabled = true;
+  $("repetir").disabled = true;
+
+  fotografia = "";
+
+  $("foto").hidden = true;
+  $("capturar").hidden = true;
+
+  $("estadoFoto").textContent =
+    "Solicitando acceso a la cámara...";
+
+  try {
+
+    if (!navigator.mediaDevices?.getUserMedia) {
+
+      throw new Error(
+        "Este navegador no permite acceso a la cámara."
+      );
 
     }
 
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
+    stream = await navigator.mediaDevices.getUserMedia({
 
-    const contexto = canvas.getContext("2d");
+      audio: false,
 
-    contexto.drawImage(
-      video,
-      0,
-      0,
-      canvas.width,
-      canvas.height
-    );
+      video: {
+        facingMode: { ideal: "environment" },
+        width: { ideal: 1920 },
+        height: { ideal: 1080 }
+      }
 
-    foto.src = canvas.toDataURL("image/jpeg", 0.90);
+    });
 
-    foto.hidden = false;
-    video.hidden = true;
-    capturar.hidden = true;
-    repetir.hidden = false;
+    $("video").srcObject = stream;
+    $("video").hidden = false;
+
+    await $("video").play();
+
+    $("abrir").hidden = true;
+    $("repetir").hidden = true;
+    $("capturar").hidden = false;
+
+    $("estadoFoto").textContent =
+      "Enfoca el número del dispositivo.";
+
+  } catch (error) {
 
     cerrarCamara();
 
-    mensaje.textContent =
-      "Fotografía capturada directamente desde la cámara.";
+    $("video").hidden = true;
+    $("abrir").hidden = false;
+    $("repetir").hidden = true;
+
+    $("estadoFoto").textContent =
+      "No se pudo activar la cámara.";
+
+    mostrarMensaje(
+      "Error de cámara: " + error.message,
+      "error"
+    );
+
+  } finally {
+
+    $("abrir").disabled = false;
+    $("repetir").disabled = false;
 
   }
 
-  window.addEventListener("pagehide", cerrarCamara);
+}
+
+$("abrir").addEventListener("click", abrirCamara);
+
+$("repetir").addEventListener("click", abrirCamara);
+
+$("capturar").addEventListener("click", () => {
+
+  const video = $("video");
+  const canvas = $("canvas");
+
+  if (!stream || !video.videoWidth) {
+
+    mostrarMensaje(
+      "Espera a que la cámara esté lista.",
+      "error"
+    );
+
+    return;
+
+  }
+
+  const escala = Math.min(
+    1,
+    1600 / Math.max(
+      video.videoWidth,
+      video.videoHeight
+    )
+  );
+
+  canvas.width = Math.round(
+    video.videoWidth * escala
+  );
+
+  canvas.height = Math.round(
+    video.videoHeight * escala
+  );
+
+  canvas.getContext("2d").drawImage(
+    video,
+    0,
+    0,
+    canvas.width,
+    canvas.height
+  );
+
+  fotografia = canvas.toDataURL("image/jpeg", 0.88);
+
+  $("foto").src = fotografia;
+
+  $("foto").hidden = false;
+  $("video").hidden = true;
+  $("capturar").hidden = true;
+  $("repetir").hidden = false;
+
+  cerrarCamara();
+
+  $("estadoFoto").textContent =
+    "Fotografía capturada. Verifica que el ID sea legible.";
+
+});
+
+
+/*************************************************
+ * LIMPIAR FORMULARIO
+ *************************************************/
+
+function limpiarFormulario(conservarGestor = true) {
+
+  const gestorAnterior = $("gestor").value;
+
+  cerrarCamara();
+
+  $("formulario").reset();
+
+  actualizarFecha();
+
+  fotografia = "";
+
+  $("foto").removeAttribute("src");
+
+  $("canvas").width = 1;
+  $("canvas").height = 1;
+
+  $("foto").hidden = true;
+  $("video").hidden = true;
+  $("capturar").hidden = true;
+  $("repetir").hidden = true;
+  $("abrir").hidden = false;
+
+  $("estadoFoto").textContent =
+    "Evidencia pendiente de capturar.";
+
+  if (conservarGestor) {
+    $("gestor").value = gestorAnterior;
+  }
+
+}
+
+
+/*************************************************
+ * GUARDAR REGISTRO
+ *************************************************/
+
+$("formulario").addEventListener("submit", async e => {
+
+  e.preventDefault();
+
+  if (!fotografia) {
+
+    mostrarMensaje(
+      "Debes tomar la fotografía del dispositivo.",
+      "error"
+    );
+
+    return;
+
+  }
+
+  const datos = {
+
+    accion: "guardar",
+
+    economico: $("economico").value.trim(),
+
+    ruta: $("ruta").value,
+
+    operador: $("operador").value
+      .trim().toUpperCase(),
+
+    dispositivo: $("dispositivo").value
+      .trim().toUpperCase(),
+
+    gestor: $("gestor").value,
+
+    foto: fotografia
+
+  };
+
+  if (!datos.operador || !datos.dispositivo) {
+
+    mostrarMensaje(
+      "Completa todos los campos obligatorios.",
+      "error"
+    );
+
+    return;
+
+  }
+
+  const controles =
+    $("formulario").querySelectorAll(
+      "input, select, button"
+    );
+
+  controles.forEach(c => c.disabled = true);
+
+  $("enviar").textContent = "GUARDANDO REGISTRO...";
+
+  mostrarMensaje(
+    "Enviando información y fotografía. " +
+    "No cierres esta página."
+  );
+
+  try {
+
+    await solicitarServidor(datos);
+
+    limpiarFormulario(true);
+
+    mostrarMensaje(
+      "REGISTRO GUARDADO CORRECTAMENTE. " +
+      "La evidencia fue registrada en Google Drive.",
+      "exito"
+    );
+
+    $("mensaje").scrollIntoView({
+      behavior: "smooth"
+    });
+
+  } catch (error) {
+
+    mostrarMensaje(error.message, "error");
+
+  } finally {
+
+    controles.forEach(c => c.disabled = false);
+
+    $("enviar").textContent = "ENVIAR REGISTRO";
+
+  }
+
+});
+
+
+/*************************************************
+ * CERRAR SESION
+ *************************************************/
+
+$("salir").addEventListener("click", () => {
+
+  limpiarFormulario(false);
+
+  claveSesion = "";
+
+  $("ruta").replaceChildren();
+  $("gestor").replaceChildren();
+
+  $("formulario").hidden = true;
+  $("acceso").hidden = false;
+  $("mensaje").hidden = true;
+
+});
+
+window.addEventListener("pagehide", cerrarCamara);
 
 </script>
 
